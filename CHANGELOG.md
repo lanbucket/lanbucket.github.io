@@ -1,8 +1,16 @@
 # LANBucket Changelog
 
 ---
+## 1.6.3 - December 1, 2026
+
+- **New Zip creation tool.** Under Tools -> Create Zip. This utility zips up a folder much faster than Windows.
+- Shared files that are no longer available on the network are now grayed out.
+- Fixes an edge case for mixed IPv6 and IPv4 networks cauusing connection churn. Not sure how common this issue is in deployment, but it was causing problems in my CI environment.
+- Various UI cleanups and simplifications.
+- Updated some dependencies.
 
 ## 1.6.2 - November 20, 2026
+
 - **Various UI improvements.** I had a LAN party last week and received very useful feedback from my guests about various UI elements and flows. This update is largely based on that feedback.
 - **Faster .zip extraction.** Extracting .zip files is roughly 2x faster than it was before, when extracting to fast SSDs.
 - **Fixes for sharing a portable program in a folder.** Now running a program directly out of a shared folder should work more reliably in more cases. Before it was possible that the program would fail to open since its files would be open by LANBucket.
