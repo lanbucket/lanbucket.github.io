@@ -5,7 +5,7 @@
 
 - **New Zip creation tool.** Under Tools -> Create Zip. This utility zips up a folder much faster than Windows.
 - Shared files that are no longer available on the network are now grayed out.
-- Fixes an edge case for mixed IPv6 and IPv4 networks cauusing connection churn. Not sure how common this issue is in deployment, but it was causing problems in my CI environment.
+- Fixes an edge case for mixed IPv6 and IPv4 networks causing connection churn. Not sure how common this issue is in deployment, but it was causing problems in my CI environment.
 - Various UI cleanups and simplifications.
 - Updated some dependencies.
 
