@@ -24,7 +24,8 @@ npm run build      # just builds _site/
   `/de/download/`, `/de/troubleshooting.html`, `/de/vs-dcpp/`...).
 - `src/_includes/` holds the parts the pages share: the header with its language menu, the footer, the head tags.
 - `src/sitemap.njk` builds `sitemap.xml`, listing every language's version of each localized page. Update a page's
-  `lastmod` there when it changes.
+  `lastmod` there when it changes. When only some translations of a page change, set those languages' dates in the
+  page's `languageLastmod` instead.
 - The changelog (`changelog.html`, which renders `CHANGELOG.md`) and the privacy policy (`privacy.html`) are only in
   English. They stay plain HTML files at the same paths. They go through Nunjucks too, so they can include the shared
   header, which means `{{`, `{%` and `{#` have to be avoided in them (or wrapped in `{% raw %}`).
