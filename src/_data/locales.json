@@ -15,7 +15,7 @@
         "name": "Bahasa Indonesia",
         "englishName": "Indonesian",
         "ogLocale": "id_ID",
-        "storeLanguage": "id-id",
+        "storeLanguage": "id",
         "flag": "id",
         "video": "id",
         "microsoftSupport": "id-id"
@@ -26,7 +26,7 @@
         "name": "Bahasa Melayu",
         "englishName": "Malay",
         "ogLocale": "ms_MY",
-        "storeLanguage": "ms-my",
+        "storeLanguage": "ms",
         "flag": "my",
         "video": "ms"
     },
@@ -36,7 +36,7 @@
         "name": "Čeština",
         "englishName": "Czech",
         "ogLocale": "cs_CZ",
-        "storeLanguage": "cs-cz",
+        "storeLanguage": "cs",
         "flag": "cz",
         "video": "cs",
         "microsoftSupport": "cs-cz"
@@ -47,7 +47,7 @@
         "name": "Dansk",
         "englishName": "Danish",
         "ogLocale": "da_DK",
-        "storeLanguage": "da-dk",
+        "storeLanguage": "da",
         "flag": "dk",
         "video": "da",
         "microsoftSupport": "da-dk"
@@ -58,7 +58,8 @@
         "name": "Deutsch",
         "englishName": "German",
         "ogLocale": "de_DE",
-        "storeLanguage": "de-de",
+        "storeLanguage": "de",
+        "storeBadgeWidth": 183,
         "flag": "de",
         "video": "de",
         "microsoftSupport": "de-de"
@@ -69,7 +70,7 @@
         "name": "Español",
         "englishName": "Spanish",
         "ogLocale": "es_ES",
-        "storeLanguage": "es-es",
+        "storeLanguage": "es",
         "flag": "es",
         "video": "es",
         "microsoftSupport": "es-es"
@@ -80,7 +81,7 @@
         "name": "Filipino",
         "englishName": "Filipino",
         "ogLocale": "tl_PH",
-        "storeLanguage": "fil-ph",
+        "storeLanguage": "fil",
         "flag": "ph",
         "video": "fil"
     },
@@ -90,7 +91,7 @@
         "name": "Français",
         "englishName": "French",
         "ogLocale": "fr_FR",
-        "storeLanguage": "fr-fr",
+        "storeLanguage": "fr",
         "flag": "fr",
         "video": "fr",
         "microsoftSupport": "fr-fr"
@@ -101,7 +102,7 @@
         "name": "Italiano",
         "englishName": "Italian",
         "ogLocale": "it_IT",
-        "storeLanguage": "it-it",
+        "storeLanguage": "it",
         "flag": "it",
         "video": "it",
         "microsoftSupport": "it-it"
@@ -112,7 +113,8 @@
         "name": "Magyar",
         "englishName": "Hungarian",
         "ogLocale": "hu_HU",
-        "storeLanguage": "hu-hu",
+        "storeLanguage": "hu",
+        "storeBadgeWidth": 179,
         "flag": "hu",
         "video": "hu",
         "microsoftSupport": "hu-hu"
@@ -123,7 +125,7 @@
         "name": "Nederlands",
         "englishName": "Dutch",
         "ogLocale": "nl_NL",
-        "storeLanguage": "nl-nl",
+        "storeLanguage": "nl",
         "flag": "nl",
         "video": "nl",
         "microsoftSupport": "nl-nl"
@@ -134,7 +136,7 @@
         "name": "Polski",
         "englishName": "Polish",
         "ogLocale": "pl_PL",
-        "storeLanguage": "pl-pl",
+        "storeLanguage": "pl",
         "flag": "pl",
         "video": "pl",
         "microsoftSupport": "pl-pl"
@@ -156,7 +158,7 @@
         "name": "Română",
         "englishName": "Romanian",
         "ogLocale": "ro_RO",
-        "storeLanguage": "ro-ro",
+        "storeLanguage": "ro",
         "flag": "ro",
         "video": "ro",
         "microsoftSupport": "ro-ro"
@@ -167,7 +169,7 @@
         "name": "Svenska",
         "englishName": "Swedish",
         "ogLocale": "sv_SE",
-        "storeLanguage": "sv-se",
+        "storeLanguage": "sv",
         "flag": "se",
         "video": "sv",
         "microsoftSupport": "sv-se"
@@ -178,7 +180,7 @@
         "name": "Tiếng Việt",
         "englishName": "Vietnamese",
         "ogLocale": "vi_VN",
-        "storeLanguage": "vi-vn",
+        "storeLanguage": "vi",
         "flag": "vn",
         "video": "vi",
         "microsoftSupport": "vi-vn"
@@ -189,7 +191,8 @@
         "name": "Türkçe",
         "englishName": "Turkish",
         "ogLocale": "tr_TR",
-        "storeLanguage": "tr-tr",
+        "storeLanguage": "tr",
+        "storeBadgeWidth": 180,
         "flag": "tr",
         "video": "tr",
         "microsoftSupport": "tr-tr"
@@ -200,7 +203,7 @@
         "name": "Русский",
         "englishName": "Russian",
         "ogLocale": "ru_RU",
-        "storeLanguage": "ru-ru",
+        "storeLanguage": "ru",
         "flag": "ru",
         "video": "ru",
         "microsoftSupport": "ru-ru"
@@ -211,7 +214,7 @@
         "name": "Українська",
         "englishName": "Ukrainian",
         "ogLocale": "uk_UA",
-        "storeLanguage": "uk-ua",
+        "storeLanguage": "uk",
         "flag": "ua",
         "video": "uk",
         "microsoftSupport": "uk-ua"
@@ -222,7 +225,7 @@
         "name": "עברית",
         "englishName": "Hebrew",
         "ogLocale": "he_IL",
-        "storeLanguage": "he-il",
+        "storeLanguage": "he",
         "flag": "il",
         "dir": "rtl",
         "video": "he",
@@ -234,7 +237,7 @@
         "name": "العربية",
         "englishName": "Arabic",
         "ogLocale": "ar_AR",
-        "storeLanguage": "ar-sa",
+        "storeLanguage": "ar",
         "flag": "sa",
         "dir": "rtl",
         "video": "ar",
@@ -246,7 +249,7 @@
         "name": "اردو",
         "englishName": "Urdu",
         "ogLocale": "ur_PK",
-        "storeLanguage": "ur-pk",
+        "storeLanguage": "ur",
         "flag": "pk",
         "dir": "rtl",
         "video": "ur"
@@ -257,7 +260,7 @@
         "name": "فارسی",
         "englishName": "Persian",
         "ogLocale": "fa_IR",
-        "storeLanguage": "fa-ir",
+        "storeLanguage": "fa",
         "flag": "ir",
         "dir": "rtl",
         "video": "fa"
@@ -268,7 +271,7 @@
         "name": "हिन्दी",
         "englishName": "Hindi",
         "ogLocale": "hi_IN",
-        "storeLanguage": "hi-in",
+        "storeLanguage": "hi",
         "flag": "in",
         "video": "hi"
     },
@@ -278,7 +281,7 @@
         "name": "नेपाली",
         "englishName": "Nepali",
         "ogLocale": "ne_NP",
-        "storeLanguage": "ne-np",
+        "storeLanguage": "ne",
         "flag": "np",
         "video": "ne"
     },
@@ -288,7 +291,7 @@
         "name": "বাংলা",
         "englishName": "Bengali",
         "ogLocale": "bn_BD",
-        "storeLanguage": "bn-bd",
+        "storeLanguage": "bn",
         "flag": "bd",
         "video": "bn"
     },
@@ -298,7 +301,8 @@
         "name": "தமிழ்",
         "englishName": "Tamil",
         "ogLocale": "ta_IN",
-        "storeLanguage": "ta-in",
+        "storeLanguage": "ta",
+        "storeBadgeWidth": 185,
         "flag": "in",
         "video": "ta"
     },
@@ -308,7 +312,7 @@
         "name": "ไทย",
         "englishName": "Thai",
         "ogLocale": "th_TH",
-        "storeLanguage": "th-th",
+        "storeLanguage": "th",
         "flag": "th",
         "video": "th",
         "microsoftSupport": "th-th"
@@ -319,7 +323,7 @@
         "name": "日本語",
         "englishName": "Japanese",
         "ogLocale": "ja_JP",
-        "storeLanguage": "ja-jp",
+        "storeLanguage": "ja",
         "flag": "jp",
         "video": "ja",
         "microsoftSupport": "ja-jp"
@@ -330,7 +334,7 @@
         "name": "한국어",
         "englishName": "Korean",
         "ogLocale": "ko_KR",
-        "storeLanguage": "ko-kr",
+        "storeLanguage": "ko",
         "flag": "kr",
         "video": "ko",
         "microsoftSupport": "ko-kr"

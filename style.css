@@ -880,13 +880,14 @@ section {
 }
 
 /* Hold the badge's space before its script loads, so the page doesn't jump when it pops in.
-   Its image is 161×44 in every language: size="large" draws it 104px tall, size="small" at its
+   Its image is 161×44 in most languages, and wider in a few: the pages set --badge-width for those
+   (storeBadgeWidth in src/_data/locales.json). size="large" draws it 104px tall, size="small" at its
    natural size. The pages' scripts switch to small at 600px and below, so these must agree. */
 ms-store-badge {
     max-width: 100%;
     display: block;
     height: 104px;
-    aspect-ratio: 161 / 44;
+    aspect-ratio: var(--badge-width, 161) / 44;
 }
 
 @media (max-width: 600px) {
@@ -981,6 +982,35 @@ ms-store-badge {
 .spec-table td {
     background-color: #ffffff;
     color: var(--text-secondary);
+}
+
+/* On a phone the two columns don't fit side by side in every language, so each label sits above its value */
+@media (max-width: 480px) {
+    .spec-table,
+    .spec-table tbody,
+    .spec-table tr,
+    .spec-table th,
+    .spec-table td {
+        display: block;
+    }
+
+    .spec-table {
+        border: none;
+    }
+
+    .spec-table th {
+        width: auto;
+        white-space: normal;
+    }
+
+    .spec-table td {
+        border-top: none;
+        border-color: #9f9f9f;
+    }
+
+    .spec-table tr + tr {
+        margin-top: var(--spacing-xs);
+    }
 }
 
 /* Visually hidden, screen-reader-only utility */
@@ -1522,9 +1552,11 @@ footer p {
     opacity: 0.9;
 }
 
+/* The links wrap onto more lines where they don't fit side by side: some languages' are long */
 .footer-links {
     display: flex;
-    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    gap: var(--spacing-xs) var(--spacing-lg);
 }
 
 .footer-links a {
@@ -1538,6 +1570,13 @@ footer p {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    /* A word too long for its line breaks rather than running under what's beside it or making the page scroll
+       sideways: some languages build words longer than a phone screen is wide. Only at these widths, where text has
+       the full width of the screen and a word that doesn't fit has nowhere to go. */
+    body {
+        overflow-wrap: break-word;
+    }
+
     .hero-layout {
         grid-template-columns: 1fr;
         gap: var(--spacing-xl);
@@ -1573,8 +1612,10 @@ footer p {
         justify-content: center;
     }
     
+    /* 2rem down to 400px wide, then shrinking with the screen: German and the Nordic languages have single words
+       ("Übertragungsleistung") that are wider than a small phone at 2rem */
     .section-title {
-        font-size: 2rem;
+        font-size: clamp(1.5rem, 8vw, 2rem);
     }
     
     .nav-toggle {
@@ -1652,6 +1693,10 @@ footer p {
         text-align: center;
     }
 
+    .footer-links {
+        justify-content: center;
+    }
+
     section {
         padding: var(--spacing-lg) 0;
     }
@@ -1679,6 +1724,15 @@ footer p {
     /* The badge and button can stack here, so the line under them centers rather than reaching the edges */
     .hero-download-meta {
         justify-content: center;
+    }
+
+    /* Some languages' labels are wider than a small phone on one line, so they can take two */
+    .hero-download-btn {
+        height: auto;
+        min-height: 42px;
+        padding-block: 0.4rem;
+        white-space: normal;
+        text-align: center;
     }
 
     .btn {

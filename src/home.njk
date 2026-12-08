@@ -19,6 +19,14 @@ permalink: "{{ locale.path }}index.html"
 
     <!-- Primary Meta Tags -->
     <title>{% t %}LAN Party File Sharing App | LANBucket{% endt %}</title>
+
+    {#- What the first paint waits on comes before the rest of the head, so the browser has all of it in the first
+        packets of the page however long the tags below grow (the hreflang links alone are one per language) #}
+{% include "head-scripts.njk" %}
+    <!-- The video poster is the largest thing on screen (the LCP element), so fetch it right away -->
+    <link rel="preload" as="image" href="/lanbucket-demo-poster_{{ video }}.webp" type="image/webp" fetchpriority="high">
+    <link rel="stylesheet" href="/style.css">
+
     <meta name="title" content="{% ta %}LAN Party File Sharing App | LANBucket{% endta %}">
     <meta name="description" content="{% ta %}LANBucket is a free LAN party file sharing app for Windows. Share large game files fast across every PC on your local network with distributed transfers. No account, no internet required.{% endta %}">
     <meta name="keywords" content="{% ta %}LANBucket, file sharing, local network, distributed, LAN, Windows, LAN party, peer to peer, P2P, file transfer, Windows app, network sharing, offline file sharing, share files between computers, transfer large files, game file sharing, share games on LAN, BitTorrent local, local file sync, WiFi file transfer, no cloud file sharing, private file sharing, share files without internet, home network file sharing, fast file transfer, drag and drop file sharing, Windows 10 file sharing, Windows 11 file sharing, free file sharing app, share files same network, LAN file transfer, multiplayer game sharing, Steam game sharing alternative, share files at LAN party, network file transfer tool, 局域网文件传输, 局域网文件共享, 局域网共享文件, 电脑之间传文件, 局域网传文件工具, 点对点文件传输, P2P文件传输, 大文件传输, 无需网络文件共享, 无需联网传文件, WiFi文件传输, 免费文件传输工具, Windows文件共享软件, 局域网聚会文件共享, 游戏文件共享, Steam游戏共享, 局域网快速传文件, 内网文件传输{% endta %}">
@@ -203,10 +211,6 @@ permalink: "{{ locale.path }}index.html"
     }
     </script>
 
-    <!-- The video poster is the largest thing on screen (the LCP element), so fetch it right away -->
-    <link rel="preload" as="image" href="/lanbucket-demo-poster_{{ video }}.webp" type="image/webp" fetchpriority="high">
-    <link rel="stylesheet" href="/style.css">
-{% include "head-scripts.njk" %}
 </head>
 <body>
 {% include "header.njk" %}
@@ -227,20 +231,23 @@ permalink: "{{ locale.path }}index.html"
                             </p>
                             <div class="cta-buttons hero-cta-buttons">
                                 <div class="hero-download-row">
-                                    <!-- Links to the offline installer once the update feed loads, the download page until then -->
-                                    <a class="hero-download-btn" id="heroSetup" href="{{ locale.path }}download/">{% t %}Download Installer{% endt %}</a>
+                                    {#- The offline installer, or the download page when the build had no release to link to #}
+                                    <a class="hero-download-btn" id="heroSetup"{% if release.setupUrl %} href="{{ release.setupUrl }}" download{% else %} href="{{ locale.path }}download/"{% endif %}>{% t %}Download Installer{% endt %}</a>
                                     <ms-store-badge
                                         productid="9N9WTBT332JN"
                                         window-mode="full"
                                         theme="light"
                                         size="small"
                                         language="{{ locale.storeLanguage }}"
-                                        animation="off">
+                                        animation="off"{% if locale.storeBadgeWidth %}
+                                        style="--badge-width: {{ locale.storeBadgeWidth }}"{% endif %}>
                                     </ms-store-badge>
                                     <a class="hero-download-btn" href="{{ locale.path }}download/">{% t %}More options{% endt %}</a>
                                 </div>
                                 <div class="hero-download-meta">
-                                    <p class="hero-version" id="heroVersion" data-label="{% ta %}Version {version}{% endta %}">&nbsp;</p>
+                                    {#- The line keeps its height when there's no version to show, so nothing moves if one arrives #}
+                                    {%- set shownRelease = { version: release.shortVersion } %}
+                                    <p class="hero-version" id="heroVersion" data-label="{% ta %}Version {version}{% endta %}">{% if release.shortVersion %}{% t shownRelease %}Version {version}{% endt %}{% else %}&nbsp;{% endif %}</p>
                                     <a class="hero-more-link" href="/changelog.html"{{ enOnly | safe }}>{% t %}Changelog{% endt %}</a>
                                 </div>
                             </div>
@@ -637,9 +644,10 @@ permalink: "{{ locale.path }}index.html"
             }
         }
 
-        // The current version under the Store badge and the setup button's link, from the update feed the release
-        // workflow publishes. The version's line is held blank until then, so nothing moves when it fills in. The
-        // installer's file name carries the version, so the button links to the download page until the feed loads
+        // The current version under the Store badge and the setup button's link are built into the page, from the
+        // update feed the release workflow publishes. A copy of the page cached from before a release would link
+        // to an installer that's no longer there (its file name carries the version), so both are set again from
+        // the feed as it is now
         const heroVersion = document.getElementById('heroVersion');
         const heroSetup = document.getElementById('heroSetup');
         fetch('/app/latest.json', { cache: 'no-cache' })

@@ -99,6 +99,55 @@ function translator(kind) {
     };
 }
 
+// The newest release, for the pages that show the current version and link to the offline installer: app/latest.json,
+// the app's update feed. The deploy workflow puts the release's own copy there before building; the one in the repo is
+// a stand-in for local builds. Whatever is missing or unusable is left out, and the pages hide what depends on it.
+function latestRelease() {
+    let latest;
+    try {
+        latest = JSON.parse(fs.readFileSync("app/latest.json", "utf8"));
+    } catch {
+        return {};
+    }
+    const release = {};
+    if (typeof latest.version === "string" && latest.version) {
+        release.version = latest.version;
+        // MSIX versions have four parts; the changelog leaves off a trailing .0
+        release.shortVersion = latest.version.replace(/^(\d+\.\d+\.\d+)\.0$/, "$1");
+    }
+    if (!isNaN(new Date(latest.releasedAt))) release.releasedAt = latest.releasedAt;
+    for (const file of ["setup", "bundle"]) {
+        if (typeof latest[`${file}Url`] === "string") release[`${file}Url`] = latest[`${file}Url`];
+        if (latest[`${file}Size`] > 0) release[`${file}Size`] = latest[`${file}Size`];
+    }
+    return release;
+}
+
+function escapeHtml(text) {
+    return String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+// The download page's "LANBucket 1.5.0, released October 6, 2026" line: a translated string with an empty <span> for
+// the version and an empty <time> for the date, which this fills in. The page's script does the same in the browser
+// when a newer release has come out since the build, so the two write the date the same way.
+function fillReleaseDetails(html, release, code) {
+    const date = new Date(release.releasedAt).toLocaleDateString(code, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+    const version = '<span data-latest="version"></span>';
+    const time = '<time data-latest="date"></time>';
+    if (!html.includes(version) || !html.includes(time)) {
+        throw new Error(`[${code}] The release line needs both ${version} and ${time}: ${html}`);
+    }
+    return html
+        .replace(version, `<span data-latest="version">${escapeHtml(release.shortVersion)}</span>`)
+        .replace(time, `<time data-latest="date" datetime="${escapeHtml(release.releasedAt)}">${escapeHtml(date)}</time>`);
+}
+
+// A file's size in MB as Windows counts them (1 MB = 1024 × 1024 bytes), written the way the page's script writes it
+function megabytes(bytes, code) {
+    const format = new Intl.NumberFormat(code, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return `${format.format(bytes / 1048576)} MB`;
+}
+
 // The language menu's flags: just the ones src/_data/locales.json uses, from the flag-icons package (MIT, its licence
 // copied alongside). src/flags/ has lighter versions where the package's is needlessly heavy for a 20px icon.
 function addFlags(eleventyConfig) {
@@ -125,6 +174,10 @@ export default function (eleventyConfig) {
 
     // Pages keep the paths they always had (/changelog.html, not /changelog/); the localized pages set their own
     eleventyConfig.addGlobalData("permalink", () => (data) => `${data.page.filePathStem}.${data.page.outputFileExtension}`);
+
+    eleventyConfig.addGlobalData("release", latestRelease);
+    eleventyConfig.addFilter("releaseDetails", (html, release, code = "en") => fillReleaseDetails(String(html), release, code));
+    eleventyConfig.addFilter("megabytes", (bytes, code = "en") => megabytes(bytes, code));
 
     for (const kind of ["t", "ta", "tj"]) eleventyConfig.addPairedShortcode(kind, translator(kind));
 

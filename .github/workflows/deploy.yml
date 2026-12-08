@@ -23,6 +23,24 @@ jobs:
         node-version: 22
         cache: npm
 
+    # Downloaded before the build, which writes the release's version, date and installer links into the pages
+    # from app/latest.json: the release's copy replaces the placeholder in the repo. Kept outside the checkout,
+    # since the build publishes whatever it finds there.
+    - name: Get the release files
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        mkdir -p "$RUNNER_TEMP/release"
+        if gh release view --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+          gh release download --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/release" --clobber \
+            --pattern 'LanBucket_*.msixbundle' --pattern 'LANBucketSetup_*.exe' --pattern 'latest.json'
+        fi
+        if [ -f "$RUNNER_TEMP/release/latest.json" ]; then
+          cp "$RUNNER_TEMP/release/latest.json" app/latest.json
+        fi
+        ls -l "$RUNNER_TEMP/release"
+
     # Renders the localized pages from src/ and locales/, and copies everything else as-is (see eleventy.config.js)
     - name: Build the site
       run: |
@@ -30,17 +48,12 @@ jobs:
         npx @11ty/eleventy
         npm run i18n:check || echo "::warning::Some strings aren't translated and show in English; see the i18n:check output above"
 
+    # The same files the pages were just built from, so the links in them match what's served
     - name: Add the release files
-      env:
-        GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
         mkdir -p _site/app
-        if gh release view --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-          # The release's latest.json replaces the placeholder in app/
-          gh release download --repo "$GITHUB_REPOSITORY" --dir _site/app --clobber \
-            --pattern 'LanBucket_*.msixbundle' --pattern 'LANBucketSetup_*.exe' --pattern 'latest.json'
-        fi
+        cp -r "$RUNNER_TEMP/release/." _site/app/
         ls -l _site/app
 
     - uses: actions/configure-pages@v5

@@ -1,5 +1,9 @@
     <!-- Microsoft Store Badge -->
+    {#- The badge takes two connections to get.microsoft.com: its script is fetched without credentials and its image
+        with them, which browsers keep on separate connections, and the image isn't asked for until the script has run.
+        Opening both here means the image doesn't have to start with a fresh handshake at that point. #}
     <link rel="preconnect" href="https://get.microsoft.com" crossorigin>
+    <link rel="preconnect" href="https://get.microsoft.com">
     <script type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
     <!-- Google tag (gtag.js) — loaded on production only, skipped on localhost/dev builds. The script itself waits for the load event so it doesn't compete with the page's first render -->
     <script>
@@ -18,3 +22,5 @@
         gtag('config', 'G-MQ5QBM6CSL');
       })();
     </script>
+{#- For the pages with the Store badge (the homepage and the download page). Included ahead of the stylesheet: an
+    inline script placed after a stylesheet doesn't run until that stylesheet has loaded, holding up the parser. #}
