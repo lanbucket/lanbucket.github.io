@@ -31,3 +31,16 @@
                 }
             });
         }
+
+        // Opening an FAQ answer is counted in Google Analytics, once per question per page view. It goes as GA4's
+        // select_content event, whose Content type and Content ID dimensions are built in, so nothing has to be set up
+        // in GA to see which questions get opened. The ID is the item's data-faq name, the same in every language
+        const faqOpened = new Set();
+        document.querySelectorAll('.faq-item[data-faq]').forEach((item) => {
+            item.addEventListener('toggle', () => {
+                const id = item.dataset.faq;
+                if (!item.open || faqOpened.has(id)) return;
+                faqOpened.add(id);
+                gtag('event', 'select_content', { content_type: 'faq', content_id: id });
+            });
+        });

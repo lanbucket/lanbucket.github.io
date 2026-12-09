@@ -326,24 +326,24 @@ permalink: "{{ locale.path }}lan-party-file-sharing-guide/index.html"
             <div class="container">
                 <h2 class="section-title">{% t %}LAN party file sharing FAQ{% endt %}</h2>
                 <div class="faq-list">
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="fastest-way-to-share">
                         <summary><h3>{% t %}What's the fastest way to share large game files at a LAN party?{% endt %}</h3></summary>
                         <p>{% t %}Move them over the local network with a distributed tool rather than the internet or a USB
                             drive. Wired Ethernet plus an app like LANBucket, where many peers share the load, gets a
                             large file to everyone fastest.{% endt %}</p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="need-internet">
                         <summary><h3>{% t %}Do I need internet access to share files at a LAN party?{% endt %}</h3></summary>
                         <p>{% t %}No. Local network sharing works offline. The files travel between the computers in the room,
                             so no internet connection is required.{% endt %}</p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="pcs-cant-see-files">
                         <summary><h3>{% t %}Why can't the other PCs see my shared files?{% endt %}</h3></summary>
                         <p>{% t %}The usual causes are AP/client isolation on the WiFi router, the Windows firewall or a Public
                             network profile blocking discovery, an active VPN, or devices split across different WiFi
                             bands. Work through the troubleshooting checklist above.{% endt %}</p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="wired-or-wifi">
                         <summary><h3>{% t %}Wired or WiFi for a LAN party?{% endt %}</h3></summary>
                         <p>{% t %}Wired Ethernet whenever possible. It's faster, more reliable, and avoids the interference
                             of a room full of wireless devices. WiFi works, but keep everyone on the same access point and

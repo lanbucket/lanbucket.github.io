@@ -497,7 +497,7 @@ permalink: "{{ locale.path }}index.html"
             <div class="container">
                 <h2 class="section-title">{% t %}Frequently Asked Questions{% endt %}</h2>
                 <div class="faq-list">
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="free">
                         <summary><h3>{% t %}Is LANBucket free?{% endt %}</h3></summary>
                         <p>
                             {% t %}Yes! LANBucket is completely free to use, and we're committed to keeping it ad-free.
@@ -505,28 +505,28 @@ permalink: "{{ locale.path }}index.html"
                             Your support is appreciated but never required.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="over-internet">
                         <summary><h3>{% t %}Does LANBucket work over the internet?{% endt %}</h3></summary>
                         <p>
                             {% t %}No, LANBucket only works on local networks. All devices must be connected to the same WiFi
                             network or Ethernet LAN. This is by design to keep your files private and secure.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="corporate-network">
                         <summary><h3>{% t %}Will it work on my corporate network?{% endt %}</h3></summary>
                         <p>
                             {% t %}Many corporate networks block client-to-client communication for security reasons, which may prevent LANBucket from working properly.
                             LANBucket is designed primarily  for home and private networks.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="multicast-blocked">
                         <summary><h3>{% t %}If multicast is blocked, will LANBucket still work?{% endt %}</h3></summary>
                         <p>
                             {% t %}Yes, probably. LANBucket has a fallback peer discovery mechanism using a central server, so even if multicast is blocked on your network, devices can still find each other and share files.
                             If this mechanism doesn't work, you can connect to peers by manually entering the IP address of the device you want to connect to.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="wifi-cant-see-each-other">
                         <summary><h3>{% t %}All of my clients are on the same Wifi network, but some of them can't see each other. Why?{% endt %}</h3></summary>
                         <p>
                             {% t %}Many WiFi routers have "AP isolation" or "client isolation" features that prevent devices connected to the same WiFi network from communicating with each other.
@@ -536,33 +536,33 @@ permalink: "{{ locale.path }}index.html"
                             is connected to 2.4GHz and another client is connected to 5GHz. If possible, try connecting all clients to the same frequency band on your WiFi network, or connect them via Ethernet for best results.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="vpn">
                         <summary><h3>{% t %}Can I use it with a VPN?{% endt %}</h3></summary>
                         <p>
                             {% t %}VPN connections may interfere with local network discovery. You may need to disconnect from
                             your VPN to use LANBucket.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="modify-shared-file">
                         <summary><h3>{% t %}What happens if I modify a shared file?{% endt %}</h3></summary>
                         <p>
                             {% t %}Moving, deleting, or modifying a file that you're sharing will prevent others from downloading it.
                             Keep shared files in place until others have completed their downloads.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="firewall">
                         <summary><h3>{% t %}Is my firewall going to block LANBucket?{% endt %}</h3></summary>
                         <p>
                             {% t %}Windows Defender Firewall may block LANBucket from discovering devices. Make sure that you have set the network profile to "Private" and allowed LANBucket through the firewall when prompted on first launch.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="linux-macos">
                         <summary><h3>{% t %}Is there Linux or macOS support?{% endt %}</h3></summary>
                         <p>
                             {% t %}Not yet, but we are considering it. At present LANBucket is built using Windows-specific UI frameworks, so Linux/macOS support would require substantial rework. Unfortunately, LANBucket is not compatible with Wine/Proton either, since we use Windows APIs that are not implemented there either.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="compression">
                         <summary><h3>{% t %}What is on-the-fly compression?{% endt %}</h3></summary>
                         <p>
                             {% t %}LANBucket automatically compresses files as they're sent and decompresses them as they arrive, all in real time.
@@ -570,7 +570,7 @@ permalink: "{{ locale.path }}index.html"
                             you may be able to observe significantly faster transfer speeds. If a file does not compress well, compression is turned off automatically.{% endt %}
                         </p>
                     </details>
-                    <details class="faq-item">
+                    <details class="faq-item" data-faq="report-bug">
                         <summary><h3>{% t %}I found a bug, translation error, or have a feature request. Where do I report it?{% endt %}</h3></summary>
                         <p>
                             {% t %}We'd love to hear from you! Please <a href="https://forms.gle/aN4DzyXudxqJGKx56" target="_blank" rel="noopener noreferrer">fill out this form</a>
@@ -666,14 +666,31 @@ permalink: "{{ locale.path }}index.html"
         const heroVideo = document.querySelector('.hero-video');
         const heroPlay = document.querySelector('.hero-video-play');
         if (heroVideo && heroPlay) {
+            // Plays are counted in Google Analytics. The events are named as GA4 names its own video events, so its
+            // Video title / Video URL / Video provider dimensions pick them up; the URL says which language's video it was.
+            // One play lasts until the video ends: resuming after a pause isn't counted again, watching it again is
+            let heroCounted = false;
+            const heroVideoEvent = (name, extra) => gtag('event', name, Object.assign({
+                video_provider: 'self-hosted',
+                video_title: 'LANBucket demo',
+                video_url: heroVideo.currentSrc,
+            }, extra));
+
             heroVideo.controls = false;
             heroPlay.hidden = false;
             heroPlay.addEventListener('click', () => {
                 heroVideo.controls = true;
                 heroVideo.play();
             });
-            heroVideo.addEventListener('play', () => { heroPlay.hidden = true; });
+            heroVideo.addEventListener('play', () => {
+                heroPlay.hidden = true;
+                if (heroCounted) return;
+                heroCounted = true;
+                heroVideoEvent('video_start');
+            });
             heroVideo.addEventListener('ended', () => {
+                heroVideoEvent('video_complete', { video_percent: 100 });
+                heroCounted = false;
                 heroVideo.controls = false;
                 heroVideo.load(); // back to the poster frame
                 heroPlay.hidden = false;
