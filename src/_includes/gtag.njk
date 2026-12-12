@@ -1,0 +1,22 @@
+    <!-- Google tag (gtag.js) — loaded on production only, skipped on localhost/dev builds. The script itself waits for the load event so it doesn't compete with the page's first render -->
+    {#- Also skipped for the screen sizes of the bots that were filling the reports with visits of zero seconds (December
+        2026): 1280x1200 is the widely reported crawler out of Singapore, and 1800x1125 and 800x600 behaved the same way
+        here. Nobody engaged at any of the three. gtag() stays defined either way, so the pages' own events are harmless.
+        The sizes are what Analytics reports as Screen resolution: screen.width x screen.height #}
+    <script>
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        if (!/(^|\.)lanbucket\.com$/i.test(location.hostname)) return;
+        if (['1280x1200', '1800x1125', '800x600'].indexOf(screen.width + 'x' + screen.height) !== -1) return;
+        window.addEventListener('load', function () {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MQ5QBM6CSL';
+          document.head.appendChild(s);
+        });
+        gtag('js', new Date());
+        gtag('config', 'G-MQ5QBM6CSL');
+      })();
+    </script>
