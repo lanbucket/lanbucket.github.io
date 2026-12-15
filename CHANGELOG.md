@@ -1,6 +1,12 @@
 # LANBucket Changelog
 
 ---
+## 1.6.4 - December 15, 2026
+
+- Various small tweaks to the Simplified Chinese localization to improve comprehension, as well as some usability tweaks for users in the PRC.
+- Added a link to the "Troubleshooting" page under the "Help" menu.
+- Some small fixes for the case where you have shared a folder and then its contents change out from underneath you, or when the contents have been "locked" by another running program.
+
 ## 1.6.3 - December 1, 2026
 
 - **New Zip creation tool.** Under Tools -> Create Zip. This utility zips up a folder much faster than Windows.
