@@ -1,6 +1,13 @@
 # LANBucket Changelog
 
 ---
+## 1.6.5 - December 29, 2026
+
+- Fixes various rare crashes and stability issues.
+- Sanitizes input in a couple places to prevent corruption.
+- Sizes under 1 KB are shown as a whole number of bytes. Before, 1000 to 1023 bytes was formatted like 0.977 KB e.g.
+- Fixes UI quirk where files of size 0 bytes would have a blank Size column.
+
 ## 1.6.4 - December 15, 2026
 
 - Various small tweaks to the Simplified Chinese localization to improve comprehension, as well as some usability tweaks for users in the PRC.
